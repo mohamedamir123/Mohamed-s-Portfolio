@@ -1,5 +1,11 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { ScrollReveal } from "./ScrollReveal";
+
+const contactInfo =[
+  { icon: Mail, label: "Email", value: "mahamedamir.2026@gmail.com" },
+  { icon: Phone, label: "Phone", value: "+201002097829 | +201020821285" },
+  { icon: MapPin, label: "Location", value: "Cairo, Egypt" }
+];
 export default function Contact() {
   return (
     <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8">
@@ -25,48 +31,24 @@ export default function Contact() {
                   Contact Information
                 </h3>
                 <div className="space-y-4">
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-primary/10 p-3 rounded-lg">
-                      <Mail className="h-6 w-6 text-primary" />
+                  {contactInfo.map(({ icon: Icon, label, value }) => (
+                    <div key={label} className="flex items-start space-x-4">
+                      <div className="bg-primary/10 p-3 rounded-lg">
+                        <Icon className="h-6 w-6 text-primary" />
+                      </div>
+                      <div>
+                        <p className="font-medium">{label}</p>
+                        <a
+                          href={label === "Email" ? `mailto:${value}` : label === "Phone" ? `tel:${value}` : undefined}
+                          className="text-muted-foreground hover:text-primary"
+                        >
+                          {value}
+                        </a>
+                      </div>
                     </div>
-                    <div>
-                      <p className="font-medium">Email</p>
-                      <a
-                        href="mailto:mahamedamir.2026@gmail.com"
-                        className="text-muted-foreground hover:text-primary"
-                      >
-                        mahamedamir.2026@gmail.com
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-primary/10 p-3 rounded-lg">
-                      <Phone className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <p className="font-medium">Phone</p>
-                      <a
-                        href="tel:+1234567890"
-                        className="text-muted-foreground hover:text-primary"
-                      >
-                        +201002097829 | +201020821285
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-primary/10 p-3 rounded-lg">
-                      <MapPin className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <p className="font-medium">Location</p>
-                      <p className="text-muted-foreground capitalize">Cairo, Egypt</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
-
               <div className="bg-muted/50 border border-border rounded-lg p-6">
                 <h4 className="font-semibold mb-2">
                   Available for freelance work
@@ -78,6 +60,7 @@ export default function Contact() {
               </div>
             </div>
           </ScrollReveal>
+          {/* TO DO: Contact Form */}
         </div>
       </div>
     </section>
